@@ -3,7 +3,7 @@ const { PedidosRepository } = require("../repositories/pedidos.repository")
 const repo = new PedidosRepository()
 
 function getAll(req, res) {
-    return res.json(repo.getAll)
+    return res.json(repo.getAll())
 }
 
 function getById(req, res) {
@@ -25,7 +25,7 @@ function create(req, res) {
     }
 
     const cantidadNumber = Number(cantidad)
-    if (!cantidad || cantidad <= 0) {
+    if (!cantidadNumber || cantidadNumber <= 0) {
         return res.status(400).json({error: "Cantidad inválida"})
     }
 
@@ -65,7 +65,7 @@ function remove(req, res) {
     }
 
     if (pedidoActual.estado !== "pendiente") {
-        return res.status(400).json({error: "No es posible eliminar un pedido pendiente"})
+        return res.status(400).json({error: "No fue posible eliminar el pedido"})
     }
 
     const ok = repo.delete(id)
